@@ -3,12 +3,21 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models._base import _ACTIVE_ROW, _ID_TYPE
+
+if TYPE_CHECKING:
+    from app.models.department import Department
+    from app.models.designation import Designation
+    from app.models.join_request import JoinRequest
+    from app.models.learning_module import LearningModule
+    from app.models.team import Team
+    from app.models.team_membership import TeamMembership
 
 
 class User(Base):
